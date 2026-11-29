@@ -1,0 +1,2 @@
+- [x] Add a dark-default sun/moon toggle and legible light theme for the sidebar and map.
+- [x] Verify both themes and existing route interactions.

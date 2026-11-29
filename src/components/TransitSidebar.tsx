@@ -63,9 +63,9 @@ const severityIcon = {
 };
 
 const severityColor = {
-  info: "text-sky-400",
-  warning: "text-amber-400",
-  critical: "text-red-400",
+  info: "text-info",
+  warning: "text-warning",
+  critical: "text-destructive",
 };
 
 export function TransitSidebar({
@@ -206,7 +206,7 @@ export function TransitSidebar({
           {matchingStops.map((s) => (
             <li
               key={`${s.id}-${s.name}`}
-              className="flex items-center gap-1 rounded-lg border border-white/10 bg-white/[0.03] transition hover:border-primary/40 hover:bg-primary/10"
+              className="flex items-center gap-1 rounded-lg border border-surface-highlight/10 bg-surface-highlight/[0.03] transition hover:border-primary/40 hover:bg-primary/10"
             >
               <button
                 type="button"
@@ -460,7 +460,7 @@ export function TransitSidebar({
       {/* 1. THE FLOATING MOBILE BUTTON */}
       <button
         onClick={() => setIsMobileOpen(true)}
-        className={`md:hidden absolute top-4 left-4 z-40 p-3 bg-slate-900/90 text-white rounded-xl shadow-lg border border-slate-700 backdrop-blur-md transition-opacity duration-300 ${
+        className={`md:hidden absolute top-4 left-4 z-40 p-3 bg-background/95 text-foreground rounded-xl shadow-lg border border-border backdrop-blur-md transition-opacity duration-300 ${
           isMobileOpen ? "opacity-0 pointer-events-none" : "opacity-100"
         }`}
       >
@@ -474,10 +474,10 @@ export function TransitSidebar({
         } md:translate-x-0`}
       >
         {/* 3. THE MOBILE CLOSE BUTTON */}
-        <div className="md:hidden absolute top-2 right-2 z-50">
+        <div className="md:hidden absolute top-2 right-12 z-50">
           <button 
             onClick={() => setIsMobileOpen(false)}
-            className="p-2 text-slate-400 hover:text-white bg-slate-800/50 rounded-full transition"
+            className="p-2 text-muted-foreground hover:text-foreground bg-muted/80 rounded-full transition"
           >
             <X className="w-5 h-5" />
           </button>
@@ -493,9 +493,9 @@ export function TransitSidebar({
               <h1 className="text-base font-semibold leading-tight">MetroPulse</h1>
               <p className="text-xs text-muted-foreground">Tempe, Arizona · Live</p>
             </div>
-            <div className="ml-auto flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-2 py-1 ring-1 ring-emerald-500/30">
-              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
-              <span className="text-[10px] font-medium text-emerald-300">LIVE</span>
+            <div className="ml-auto hidden items-center gap-1.5 rounded-full bg-success/10 px-2 py-1 ring-1 ring-success/30 md:flex">
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-success" />
+              <span className="text-[10px] font-medium text-success">LIVE</span>
             </div>
           </div>
         </div>
@@ -536,7 +536,7 @@ export function TransitSidebar({
           </div>
           <button
             onClick={onClearSelection}
-            className="rounded-md p-1 text-muted-foreground transition hover:bg-white/10 hover:text-foreground"
+            className="rounded-md p-1 text-muted-foreground transition hover:bg-surface-highlight/10 hover:text-foreground"
             aria-label="Clear selected route"
           >
             <X className="h-4 w-4" />
@@ -545,7 +545,7 @@ export function TransitSidebar({
       )}
 
       {isRouteViewActive && activeVehicle && (
-        <div className="mb-3 rounded-xl border border-white/10 bg-white/[0.03]">
+        <div className="mb-3 rounded-xl border border-surface-highlight/10 bg-surface-highlight/[0.03]">
           <button
             onClick={() => setItineraryOpen((o) => !o)}
             className="flex w-full items-center justify-between px-3 py-2 text-left"
@@ -556,7 +556,7 @@ export function TransitSidebar({
             <span className="text-xs text-muted-foreground">{itineraryOpen ? "−" : "+"}</span>
           </button>
           {itineraryOpen && (
-            <ul className="border-t border-white/5 px-2 py-1.5">
+            <ul className="border-t border-surface-highlight/5 px-2 py-1.5">
               {upcomingStops.length === 0 && (
                 <li className="px-2 py-3 text-center text-xs text-muted-foreground">
                   No upcoming stops.
@@ -567,13 +567,13 @@ export function TransitSidebar({
                   <button
                     type="button"
                     onClick={() => onSelectStop(s.lat, s.lng)}
-                    className="flex min-w-0 flex-1 items-center gap-2 rounded-md px-2 py-1.5 text-left text-xs transition hover:bg-white/[0.06] focus:bg-white/[0.06] focus:outline-none"
+                    className="flex min-w-0 flex-1 items-center gap-2 rounded-md px-2 py-1.5 text-left text-xs transition hover:bg-surface-highlight/[0.06] focus:bg-surface-highlight/[0.06] focus:outline-none"
                     title="Center map on this stop"
                   >
                     <MapPin className="h-3 w-3 shrink-0 text-primary" />
                     <span className="min-w-0 flex-1 truncate">{s.name}</span>
                     <span
-                      className={`shrink-0 font-mono text-[11px] ${s.ts ? "text-emerald-300" : "text-muted-foreground"}`}
+                      className={`shrink-0 font-mono text-[11px] ${s.ts ? "text-success" : "text-muted-foreground"}`}
                       suppressHydrationWarning
                     >
                       {s.ts
@@ -606,8 +606,8 @@ export function TransitSidebar({
               onClick={() => onToggle(t)}
               className={`group flex flex-col items-center gap-1 rounded-xl border p-2.5 text-xs transition ${
                 active
-                  ? "border-white/15 bg-white/5"
-                  : "border-transparent bg-white/[0.02] opacity-50 hover:opacity-80"
+                  ? "border-surface-highlight/15 bg-surface-highlight/5"
+                  : "border-transparent bg-surface-highlight/[0.02] opacity-50 hover:opacity-80"
               }`}
               style={active ? { boxShadow: `0 0 0 1px ${meta.color}40, 0 0 16px ${meta.color}25` } : {}}
             >
@@ -647,7 +647,7 @@ export function TransitSidebar({
                 className={`rounded-lg border px-1 py-1.5 text-[11px] font-medium transition ${
                   active
                     ? "border-primary/60 bg-primary/15 text-primary shadow-[0_0_12px_-2px_var(--primary)]"
-                    : "border-white/10 bg-white/[0.02] text-muted-foreground hover:border-white/20 hover:text-foreground"
+                    : "border-surface-highlight/10 bg-surface-highlight/[0.02] text-muted-foreground hover:border-surface-highlight/20 hover:text-foreground"
                 }`}
                 title={d}
               >
@@ -666,7 +666,7 @@ export function TransitSidebar({
           <div className="mb-2 flex items-center justify-between gap-2">
             <button
               onClick={onClearSelectedStop}
-              className="flex items-center gap-1 rounded-md border border-white/10 bg-white/[0.03] px-2 py-1 text-[10px] font-medium text-muted-foreground transition hover:bg-white/[0.08] hover:text-foreground"
+              className="flex items-center gap-1 rounded-md border border-surface-highlight/10 bg-surface-highlight/[0.03] px-2 py-1 text-[10px] font-medium text-muted-foreground transition hover:bg-surface-highlight/[0.08] hover:text-foreground"
             >
               <X className="h-3 w-3" />
               Back to All Vehicles
@@ -706,7 +706,7 @@ export function TransitSidebar({
                   <li key={v.id}>
                     <button
                       onClick={() => onSelectVehicle(v)}
-                      className="flex w-full items-center gap-3 rounded-lg border border-transparent bg-white/[0.02] px-2.5 py-2 text-left text-xs transition hover:border-white/10 hover:bg-white/[0.05]"
+                      className="flex w-full items-center gap-3 rounded-lg border border-transparent bg-surface-highlight/[0.02] px-2.5 py-2 text-left text-xs transition hover:border-surface-highlight/10 hover:bg-surface-highlight/[0.05]"
                     >
                       <Icon className="h-3.5 w-3.5 shrink-0" style={{ color: meta.color }} />
                       <div className="min-w-0 flex-1">
@@ -714,7 +714,7 @@ export function TransitSidebar({
                         <div className="truncate text-[10px] text-muted-foreground">{v.direction}</div>
                       </div>
                       <span
-                        className={`shrink-0 font-mono text-[11px] ${eta ? "text-emerald-300" : "text-muted-foreground"}`}
+                        className={`shrink-0 font-mono text-[11px] ${eta ? "text-success" : "text-muted-foreground"}`}
                         suppressHydrationWarning
                       >
                         {eta
@@ -755,14 +755,14 @@ export function TransitSidebar({
                   <li key={v.id}>
                     <button
                       onClick={() => onSelectVehicle(v)}
-                      className="flex w-full items-center gap-3 rounded-lg border border-transparent bg-white/[0.02] px-2.5 py-2 text-left text-xs transition hover:border-white/10 hover:bg-white/[0.05]"
+                      className="flex w-full items-center gap-3 rounded-lg border border-transparent bg-surface-highlight/[0.02] px-2.5 py-2 text-left text-xs transition hover:border-surface-highlight/10 hover:bg-surface-highlight/[0.05]"
                     >
                       <Icon className="h-3.5 w-3.5 shrink-0" style={{ color: meta.color }} />
                       <span className="font-semibold">Route {v.route_id}</span>
                       <span className="truncate text-muted-foreground">{v.direction}</span>
                       <span
                         className={`ml-auto shrink-0 font-medium ${
-                          v.delay_seconds > 60 ? "text-amber-400" : v.delay_seconds < -60 ? "text-emerald-400" : "text-emerald-400"
+                          v.delay_seconds > 60 ? "text-warning" : v.delay_seconds < -60 ? "text-success" : "text-success"
                         }`}
                       >
                         {v.delay_seconds > 60
@@ -790,7 +790,7 @@ export function TransitSidebar({
           {contextRoute && (
             <button
               onClick={() => setShowAllAlerts((s) => !s)}
-              className="shrink-0 rounded-md bg-white/10 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-white/90 transition hover:bg-white/20"
+              className="shrink-0 rounded-md bg-surface-highlight/10 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-foreground/90 transition hover:bg-surface-highlight/20"
             >
               {showAllAlerts ? "All routes" : `Route ${contextRoute} only`}
             </button>
@@ -813,7 +813,7 @@ export function TransitSidebar({
                   <li
                     key={a.id}
                     onClick={() => setExpandedAlert(isExpanded ? null : a.id)}
-                    className="cursor-pointer rounded-xl border border-white/5 bg-white/[0.03] p-3 transition hover:bg-white/[0.06]"
+                    className="cursor-pointer rounded-xl border border-surface-highlight/5 bg-surface-highlight/[0.03] p-3 transition hover:bg-surface-highlight/[0.06]"
                   >
                     <div className="flex items-start gap-2.5">
                       <Icon className={`mt-0.5 h-4 w-4 shrink-0 ${severityColor[a.severity]}`} />
@@ -822,7 +822,7 @@ export function TransitSidebar({
                           {a.routes.slice(0, 4).map((r) => (
                             <span
                               key={r}
-                              className="rounded-md bg-white/10 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-white/90"
+                              className="rounded-md bg-surface-highlight/10 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-foreground/90"
                             >
                               {r === "System" ? "SYSTEM" : `ROUTE ${r}`}
                             </span>
@@ -838,7 +838,7 @@ export function TransitSidebar({
                           {a.title}
                         </p>
                         {isExpanded && a.description && (
-                          <p className="mt-2 border-t border-white/10 pt-2 text-xs text-muted-foreground">
+                          <p className="mt-2 border-t border-surface-highlight/10 pt-2 text-xs text-muted-foreground">
                             {a.description}
                           </p>
                         )}

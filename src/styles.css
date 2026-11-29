@@ -32,11 +32,25 @@
   --color-bus: var(--bus);
   --color-rail: var(--rail);
   --color-streetcar: var(--streetcar);
+  --color-surface-highlight: var(--surface-highlight);
+  --color-warning: var(--warning);
+  --color-success: var(--success);
+  --color-info: var(--info);
+  --color-on-transit: var(--on-transit);
 }
 
 :root {
   --radius: 0.75rem;
   /* Dark by default */
+  color-scheme: dark;
+  --surface-highlight: oklch(1 0 0);
+  --warning: oklch(0.82 0.16 80);
+  --success: oklch(0.8 0.15 160);
+  --info: oklch(0.78 0.14 235);
+  --on-transit: oklch(1 0 0);
+  --map-background: var(--map-background);
+  --marker-outline: oklch(1 0 0 / 0.9);
+  --marker-shadow: 0 0 0 4px oklch(0 0 0 / 0.3), 0 0 14px currentColor;
   --background: oklch(0.16 0.02 260);
   --foreground: oklch(0.97 0.01 250);
   --card: oklch(0.21 0.025 260 / 0.6);
@@ -66,11 +80,45 @@
   --shadow-glow: 0 0 40px oklch(0.72 0.18 240 / 0.15);
 }
 
+[data-theme="light"] {
+  color-scheme: light;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.22 0.015 260);
+  --card: oklch(1 0 0 / 0.94);
+  --card-foreground: var(--foreground);
+  --popover: oklch(1 0 0);
+  --popover-foreground: var(--foreground);
+  --primary: oklch(0.48 0.15 240);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.94 0.008 250);
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.95 0.006 250);
+  --muted-foreground: oklch(0.45 0.015 255);
+  --accent: oklch(0.94 0.015 240);
+  --accent-foreground: var(--foreground);
+  --destructive: oklch(0.5 0.2 25);
+  --border: oklch(0.3 0.01 260 / 0.18);
+  --input: oklch(0.5 0.01 260 / 0.18);
+  --ring: var(--primary);
+  --bus: oklch(0.5 0.18 240);
+  --rail: oklch(0.48 0.22 300);
+  --streetcar: oklch(0.52 0.16 55);
+  --surface-highlight: oklch(0.2 0.01 260);
+  --warning: oklch(0.48 0.12 65);
+  --success: oklch(0.43 0.12 160);
+  --info: oklch(0.48 0.14 235);
+  --glass-bg: oklch(1 0 0 / 0.95);
+  --glass-border: var(--border);
+  --map-background: oklch(0.96 0.005 250);
+  --marker-outline: oklch(1 0 0);
+  --marker-shadow: 0 0 0 3px oklch(0 0 0 / 0.12), 0 0 8px currentColor;
+}
+
 @layer base {
   * { border-color: var(--color-border); }
   html, body, #root { height: 100%; }
   body {
-    background: radial-gradient(ellipse at top, oklch(0.22 0.05 270) 0%, oklch(0.13 0.02 260) 60%);
+    background: var(--background);
     color: var(--color-foreground);
     font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   }
@@ -78,20 +126,20 @@
 
 /* Leaflet dark adjustments */
 .leaflet-container {
-  background: oklch(0.13 0.02 260);
+  background: var(--map-background);
   font-family: inherit;
 }
 .leaflet-control-attribution,
 .leaflet-control-zoom a {
-  background: oklch(0.2 0.025 260 / 0.8) !important;
-  color: oklch(0.85 0.01 250) !important;
-  border-color: oklch(1 0 0 / 0.1) !important;
+  background: var(--popover) !important;
+  color: var(--foreground) !important;
+  border-color: var(--border) !important;
 }
 .leaflet-popup-content-wrapper,
 .leaflet-popup-tip {
-  background: oklch(0.2 0.03 260 / 0.95) !important;
-  color: oklch(0.97 0.01 250) !important;
-  border: 1px solid oklch(1 0 0 / 0.1);
+  background: var(--popover) !important;
+  color: var(--popover-foreground) !important;
+  border: 1px solid var(--border);
   backdrop-filter: blur(10px);
 }
 .leaflet-popup-content { margin: 12px 14px; font-size: 13px; }
@@ -105,8 +153,8 @@
 
 .vehicle-marker {
   width: 18px; height: 18px; border-radius: 9999px;
-  border: 2px solid oklch(1 0 0 / 0.9);
-  box-shadow: 0 0 0 4px oklch(0 0 0 / 0.3), 0 0 14px currentColor;
+  border: 2px solid var(--marker-outline);
+  box-shadow: var(--marker-shadow);
   position: relative;
 }
 .vehicle-marker::after {
@@ -118,6 +166,11 @@
   0% { transform: scale(0.6); opacity: 0.6; }
   100% { transform: scale(1.6); opacity: 0; }
 }
-.marker-bus { color: oklch(0.7 0.18 240); background: oklch(0.7 0.18 240); }
-.marker-rail { color: oklch(0.65 0.22 300); background: oklch(0.65 0.22 300); }
-.marker-streetcar { color: oklch(0.75 0.18 55); background: oklch(0.75 0.18 55); }
+.marker-bus { color: var(--bus); background: var(--bus); }
+.marker-rail { color: var(--rail); background: var(--rail); }
+.marker-streetcar { color: var(--streetcar); background: var(--streetcar); }
+
+.leaflet-container a.leaflet-popup-close-button { color: var(--muted-foreground); }
+@media (prefers-reduced-motion: reduce) {
+  .vehicle-marker::after { animation: none; }
+}

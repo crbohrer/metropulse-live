@@ -2,6 +2,7 @@ import { MapContainer, TileLayer, Marker, Popup, useMap, Polyline, CircleMarker,
 import L from "leaflet";
 import { useEffect, useMemo } from "react";
 import { FavoriteStar } from "@/components/FavoriteStar";
+import type { Theme } from "@/lib/theme";
 import type { Vehicle, VehicleType } from "@/lib/mock-transit";
 import type { GeoJSON as RouteGeoJSON, GeoJSONFeature } from "@/lib/route-shapes.functions";
 import { RAIL_STATION_CODES } from "@/lib/transit.functions";
@@ -29,9 +30,9 @@ const typeLabel: Record<VehicleType, string> = {
 };
 
 const typeColor: Record<VehicleType, string> = {
-  bus: "oklch(0.7 0.18 240)",
-  rail: "#7e22ce",
-  streetcar: "oklch(0.75 0.18 55)",
+  bus: "var(--bus)",
+  rail: "var(--rail)",
+  streetcar: "var(--streetcar)",
 };
 
 function buildIcon(type: VehicleType) {
@@ -86,6 +87,7 @@ function formatDelay(seconds: number) {
 }
 
 interface Props {
+  theme: Theme;
   vehicles: Vehicle[];
   activeVehicle: Vehicle | null;
   routeShape: RouteGeoJSON | null;
@@ -103,6 +105,7 @@ interface Props {
 }
 
 export function TransitMap({
+  theme,
   vehicles,
   activeVehicle,
   routeShape,
@@ -333,7 +336,7 @@ export function TransitMap({
     >
       <TileLayer
         attribution='&copy; <a href="https://www.openstreetmap.org/">OSM</a> &copy; <a href="https://carto.com/">CARTO</a>'
-        url="https://basemaps.cartocdn.com/rastertiles/dark_all/{z}/{x}/{y}{r}.png?key=cb1_34ac_1_d3c872ffd986a2130eb7a8b7"
+        url={`https://basemaps.cartocdn.com/rastertiles/${theme === "dark" ? "dark_all" : "voyager"}/{z}/{x}/{y}{r}.png?key=cb1_34ac_1_d3c872ffd986a2130eb7a8b7`}
       />
       <MapClickHandler onBackgroundClick={onClearSelection} />
       <FlyToActive vehicle={activeVehicle} />
@@ -455,8 +458,8 @@ export function TransitMap({
                 click: () => onPickStop?.({ id: stopId, name: s.name, lat, lng }),
               }}
               pathOptions={{
-                color: isPassed ? "#6b7280" : activeColor,
-                fillColor: "#0b0b15",
+                color: isPassed ? "var(--muted-foreground)" : activeColor,
+                fillColor: "var(--background)",
                 fillOpacity: isPassed ? 0.4 : 1,
                 weight: 2.5,
                 opacity: isPassed ? 0.45 : 1,
@@ -475,7 +478,7 @@ export function TransitMap({
                     />
                   </div>
                   <div className="text-sm font-semibold">{s.name}</div>
-                  <div className={`text-xs ${typeof s.ts === "number" ? (isTimePassed ? "text-amber-500 font-medium" : "text-emerald-500 font-medium") : "opacity-70"}`} suppressHydrationWarning>
+                  <div className={`text-xs ${typeof s.ts === "number" ? (isTimePassed ? "text-warning font-medium" : "text-success font-medium") : "opacity-70"}`} suppressHydrationWarning>
                     {isTimePassed ? `Passed at: ${etaLabel}` : `Live ETA: ${etaLabel}`}
                   </div>
                 </div>
@@ -507,7 +510,7 @@ export function TransitMap({
               </div>
               <div
                 className={`text-sm font-medium ${
-                  v.delay_seconds > 60 ? "text-amber-500" : "text-emerald-500"
+                  v.delay_seconds > 60 ? "text-warning" : "text-success"
                 }`}
               >
                 {formatDelay(v.delay_seconds)}
@@ -518,7 +521,7 @@ export function TransitMap({
                     e.stopPropagation();
                     onShowRoute();
                   }}
-                  className="mt-1 w-full rounded-md px-3 py-1.5 text-xs font-semibold text-white transition hover:opacity-90"
+                  className="mt-1 w-full rounded-md px-3 py-1.5 text-xs font-semibold text-on-transit transition hover:opacity-90"
                   style={{ backgroundColor: typeColor[v.vehicle_type] }}
                 >
                   Show Route

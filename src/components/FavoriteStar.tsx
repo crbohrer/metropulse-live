@@ -22,8 +22,8 @@ export function FavoriteStar({ active, onClick, size = 16, className, label }: P
       }}
       className={cn(
         "inline-flex items-center justify-center rounded-md p-1 transition",
-        "hover:bg-white/10 focus:outline-none focus:ring-1 focus:ring-amber-400/60",
-        active ? "text-amber-400" : "text-muted-foreground/70 hover:text-amber-300",
+        "hover:bg-surface-highlight/10 focus:outline-none focus:ring-1 focus:ring-warning/60",
+        active ? "text-warning" : "text-muted-foreground/70 hover:text-warning",
         className,
       )}
     >

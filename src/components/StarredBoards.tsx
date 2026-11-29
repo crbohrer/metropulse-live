@@ -19,27 +19,27 @@ export function StarredBoards({ favorites, onRemove, onPickStop }: Props) {
     <div className="mb-4">
       <button
         onClick={() => setOpen((o) => !o)}
-        className="flex w-full items-center gap-2 rounded-xl border border-amber-400/30 bg-amber-400/[0.06] px-3 py-2 text-left transition hover:bg-amber-400/[0.1]"
+        className="flex w-full items-center gap-2 rounded-xl border border-warning/30 bg-warning/[0.06] px-3 py-2 text-left transition hover:bg-warning/[0.1]"
       >
-        <Star className="h-3.5 w-3.5 text-amber-400" fill="currentColor" />
-        <span className="text-xs font-semibold uppercase tracking-wider text-amber-200">
+        <Star className="h-3.5 w-3.5 text-warning" fill="currentColor" />
+        <span className="text-xs font-semibold uppercase tracking-wider text-warning">
           Starred Boards
         </span>
-        <span className="ml-auto rounded-md bg-amber-400/15 px-1.5 py-0.5 text-[10px] font-semibold text-amber-200">
+        <span className="ml-auto rounded-md bg-warning/15 px-1.5 py-0.5 text-[10px] font-semibold text-warning">
           {favorites.length}
         </span>
         {open ? (
-          <ChevronDown className="h-3.5 w-3.5 text-amber-200/70" />
+          <ChevronDown className="h-3.5 w-3.5 text-warning/70" />
         ) : (
-          <ChevronRight className="h-3.5 w-3.5 text-amber-200/70" />
+          <ChevronRight className="h-3.5 w-3.5 text-warning/70" />
         )}
       </button>
 
       {open && (
         <div className="mt-2 space-y-2">
           {favorites.length === 0 ? (
-            <p className="rounded-lg border border-dashed border-white/10 bg-white/[0.02] px-3 py-3 text-center text-[11px] text-muted-foreground">
-              Tap the <Star className="inline h-3 w-3 text-amber-400" /> next to any stop to pin
+            <p className="rounded-lg border border-dashed border-surface-highlight/10 bg-surface-highlight/[0.02] px-3 py-3 text-center text-[11px] text-muted-foreground">
+              Tap the <Star className="inline h-3 w-3 text-warning" /> next to any stop to pin
               live arrivals here.
             </p>
           ) : (
@@ -98,13 +98,13 @@ function StarredBoard({
   }, [data, now]);
 
   return (
-    <div className="rounded-xl border border-white/10 bg-white/[0.03] p-2.5">
+    <div className="rounded-xl border border-surface-highlight/10 bg-surface-highlight/[0.03] p-2.5">
       <div className="mb-1.5 flex items-center gap-2">
-        <MapPin className="h-3.5 w-3.5 shrink-0 text-amber-300" />
+        <MapPin className="h-3.5 w-3.5 shrink-0 text-warning" />
         <button
           type="button"
           onClick={onOpen}
-          className="min-w-0 flex-1 truncate text-left text-[12px] font-semibold text-foreground transition hover:text-amber-200"
+          className="min-w-0 flex-1 truncate text-left text-[12px] font-semibold text-foreground transition hover:text-warning"
           title="Open full departure board"
         >
           {stop.name}
@@ -113,7 +113,7 @@ function StarredBoard({
           type="button"
           onClick={onRemove}
           aria-label={`Unstar ${stop.name}`}
-          className="shrink-0 rounded-md p-1 text-muted-foreground/70 transition hover:bg-white/10 hover:text-red-300"
+          className="shrink-0 rounded-md p-1 text-muted-foreground/70 transition hover:bg-surface-highlight/10 hover:text-destructive"
         >
           <X className="h-3 w-3" />
         </button>
@@ -127,17 +127,17 @@ function StarredBoard({
             return (
               <li
                 key={`${d.tripId}-${d.stopId}-${i}`}
-                className="flex items-center gap-2 rounded-md bg-white/[0.03] px-2 py-1 text-[11px]"
+                className="flex items-center gap-2 rounded-md bg-surface-highlight/[0.03] px-2 py-1 text-[11px]"
               >
                 <span className="min-w-0 flex-1 truncate">
                   <span className="font-semibold text-foreground">Route {d.routeId}</span>
                   {d.delay > 60 && (
-                    <span className="ml-1 text-amber-300">+{Math.floor(d.delay / 60)}m</span>
+                    <span className="ml-1 text-warning">+{Math.floor(d.delay / 60)}m</span>
                   )}
                 </span>
                 <span
                   className={`shrink-0 font-mono ${
-                    mins <= 1 ? "text-emerald-300 font-semibold" : "text-emerald-200/90"
+                    mins <= 1 ? "text-success font-semibold" : "text-success/90"
                   }`}
                   suppressHydrationWarning
                 >

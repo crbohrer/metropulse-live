@@ -15,6 +15,9 @@ import {
 import { getRouteGeometry } from "@/lib/route-shapes.functions";
 import { findStopIdsByQuery, findStopIdsByExactName, coreSearchQuery } from "@/lib/stops-index";
 import { useFavorites } from "@/hooks/use-favorites";
+import { Moon, Sun } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { DEFAULT_THEME, toggleTheme, type Theme } from "@/lib/theme";
 
 export const Route = createFileRoute("/")({
   component: Index,
@@ -26,11 +29,20 @@ export const Route = createFileRoute("/")({
         content:
           "Real-time tracking of buses, light rail, and the streetcar across Tempe, Arizona.",
       },
+      { property: "og:title", content: "MetroPulse Tempe — Live Transit Tracking" },
+      { property: "og:description", content: "Track Tempe buses, light rail, and streetcar arrivals on a live transit map." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
 });
 
 function Index() {
+  const [theme, setTheme] = useState<Theme>(DEFAULT_THEME);
+  useEffect(() => {
+    document.documentElement.dataset['theme'] = theme;
+    return () => { delete document.documentElement.dataset['theme']; };
+  }, [theme]);
   const fetchVehicles = useServerFn(getLiveVehicles);
   const fetchRouteGeometry = useServerFn(getRouteGeometry);
   const fetchTripUpdates = useServerFn(getTripUpdates);
@@ -148,6 +160,7 @@ function Index() {
         <Suspense fallback={null}>
           <TransitMap
             vehicles={visibleVehicles}
+            theme={theme}
             activeVehicle={active}
             routeShape={active && isRouteViewActive ? routeGeo?.shape ?? null : null}
             routeStops={active && isRouteViewActive ? routeGeo?.stops ?? null : null}
@@ -177,6 +190,16 @@ function Index() {
           />
         </Suspense>
       )}
+      <Button
+        variant="outline"
+        size="icon"
+        className="absolute right-4 top-4 z-[1000] bg-background text-foreground shadow-lg"
+        onClick={() => setTheme(toggleTheme)}
+        aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+        title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+      >
+        {theme === "dark" ? <Moon /> : <Sun />}
+      </Button>
       <TransitSidebar
         vehicles={vehicles}
         filters={filters}
